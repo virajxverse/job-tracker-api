@@ -1,0 +1,119 @@
+{
+  "info": {
+    "name": "Job Tracker API",
+    "description": "Run the requests from top to bottom. Log in saves the token, and Add application saves the id.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "token", "value": "" },
+    { "key": "applicationId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Register",
+      "request": {
+        "auth": { "type": "noauth" },
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"asha@example.com\",\n  \"password\": \"s3cretpass\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/api/auth/register"
+      }
+    },
+    {
+      "name": "2. Log in",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 200) {",
+              "    pm.collectionVariables.set('token', pm.response.json().accessToken);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "auth": { "type": "noauth" },
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"asha@example.com\",\n  \"password\": \"s3cretpass\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/api/auth/login"
+      }
+    },
+    {
+      "name": "3. Add application",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 201) {",
+              "    pm.collectionVariables.set('applicationId', pm.response.json().id);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"company\": \"Acme\",\n  \"role\": \"Backend Engineer\",\n  \"status\": \"APPLIED\",\n  \"appliedOn\": \"2026-01-15\",\n  \"jobUrl\": \"https://example.com/jobs/1\",\n  \"notes\": \"Applied through the careers page\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/api/applications"
+      }
+    },
+    {
+      "name": "4. List applications",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/applications"
+      }
+    },
+    {
+      "name": "5. Get one",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/applications/{{applicationId}}"
+      }
+    },
+    {
+      "name": "6. Update",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"company\": \"Acme\",\n  \"role\": \"Backend Engineer\",\n  \"status\": \"INTERVIEWING\",\n  \"appliedOn\": \"2026-01-15\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/api/applications/{{applicationId}}"
+      }
+    },
+    {
+      "name": "7. Delete",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/applications/{{applicationId}}"
+      }
+    }
+  ]
+}

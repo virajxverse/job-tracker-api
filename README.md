@@ -22,7 +22,9 @@ The API listens on `http://localhost:8080`. Data is kept in an H2 file under `./
 
 ## Try it
 
-In a second terminal. These commands use [`jq`](https://jqlang.org) to read the token.
+**With Postman:** import [`postman_collection.json`](postman_collection.json) and run the requests from top to bottom. The login token is saved for you.
+
+**With curl:** in a second terminal. These commands use [`jq`](https://jqlang.org) to read the token.
 
 Register:
 
